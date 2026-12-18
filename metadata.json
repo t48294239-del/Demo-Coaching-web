@@ -1,0 +1,6 @@
+{
+  "name": "Utkorsho Academy",
+  "description": "আধুনিক কোচিং ও কোর্স শপ — বিকাশ ও নগদ অটো পেমেন্ট লিংক, কিউআর কোড এবং তাৎক্ষণিক ডাউনলোডযোগ্য রশিদ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -188,8 +188,8 @@ export const CourseShop: React.FC<CourseShopProps> = ({ onSelectCourse }) => {
           </div>
         </div>
 
-        {/* 3-Column Course Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+        {/* 2-Column on Mobile, 3-Column on Desktop Course Grid */}
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-3 lg:gap-7">
           {filteredCourses.map((course, index) => {
             const discountPercent = Math.round(
               ((course.originalPrice - course.price) / course.originalPrice) * 100
@@ -201,7 +201,7 @@ export const CourseShop: React.FC<CourseShopProps> = ({ onSelectCourse }) => {
                 idleAnimation="sway"
                 idleDelayMs={index * 550}
                 maxTilt={9}
-                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs hover:border-emerald-300 hover:shadow-md"
+                className="flex flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200 bg-white shadow-xs hover:border-emerald-300 hover:shadow-md"
               >
                 {/* 4:3 Course Visual */}
                 <div className="relative aspect-4/3 w-full overflow-hidden bg-slate-100">
@@ -214,7 +214,7 @@ export const CourseShop: React.FC<CourseShopProps> = ({ onSelectCourse }) => {
                       className="h-full w-full object-cover"
                     />
                   ) : course.customIllustration === 'engineering-blueprint' ? (
-                    <div className="relative flex h-full w-full items-center justify-center bg-slate-900 p-6">
+                    <div className="relative flex h-full w-full items-center justify-center bg-slate-900 p-3 sm:p-6">
                       <svg
                         viewBox="0 0 360 270"
                         className="h-full w-full"
@@ -281,31 +281,33 @@ export const CourseShop: React.FC<CourseShopProps> = ({ onSelectCourse }) => {
                     </div>
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-slate-800 text-white">
-                      <BookOpen className="h-10 w-10 text-emerald-400" aria-hidden="true" />
+                      <BookOpen className="h-8 w-8 sm:h-10 sm:w-10 text-emerald-400" aria-hidden="true" />
                     </div>
                   )}
                 </div>
 
                 {/* Card Content */}
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-3 sm:p-6">
                   {/* Unboxed Metadata Line (Zero-Pill Discipline) */}
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
-                    <span className="text-emerald-700 font-semibold">{course.categoryLabel}</span>
+                  <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-[10px] sm:text-xs font-medium text-slate-500">
+                    <span className="text-emerald-700 font-semibold truncate max-w-[90px] sm:max-w-none">
+                      {course.categoryLabel}
+                    </span>
                     <span aria-hidden="true">·</span>
                     <span>{course.duration}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{course.liveClasses}টি লাইভ ক্লাস</span>
+                    <span className="hidden sm:inline" aria-hidden="true">·</span>
+                    <span className="hidden sm:inline">{course.liveClasses}টি লাইভ ক্লাস</span>
                   </div>
 
-                  <h3 className="mt-2.5 font-display text-lg font-bold leading-snug text-slate-900">
+                  <h3 className="mt-1.5 sm:mt-2.5 font-display text-xs sm:text-lg font-bold leading-snug text-slate-900 line-clamp-2">
                     {course.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-2">
+                  <p className="mt-1.5 hidden text-sm leading-relaxed text-slate-600 sm:line-clamp-2">
                     {course.subtitle}
                   </p>
 
-                  {/* Highlights */}
-                  <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-4 text-xs text-slate-600">
+                  {/* Highlights (visible on tablet/desktop for crisp 2-col mobile balance) */}
+                  <ul className="mt-4 hidden space-y-1.5 border-t border-slate-100 pt-4 text-xs text-slate-600 sm:block">
                     {course.highlights.map((item) => (
                       <li key={item} className="flex items-start gap-2">
                         <CheckCircle2
@@ -318,24 +320,26 @@ export const CourseShop: React.FC<CourseShopProps> = ({ onSelectCourse }) => {
                   </ul>
 
                   {/* Instructor & Enrolled */}
-                  <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
-                    <span>মেন্টর: {course.instructor}</span>
-                    <span className="font-mono-num">{course.studentsCount.toLocaleString('en-US')}+ শিক্ষার্থী</span>
+                  <div className="mt-2 sm:mt-4 flex items-center justify-between text-[10px] sm:text-xs text-slate-500">
+                    <span className="truncate">{course.instructor}</span>
+                    <span className="hidden font-mono-num sm:inline">
+                      {course.studentsCount.toLocaleString('en-US')}+ শিক্ষার্থী
+                    </span>
                   </div>
 
                   {/* Price & Purchase Action */}
-                  <div className="mt-5 flex items-center justify-between gap-4 border-t border-slate-100 pt-5">
+                  <div className="mt-auto flex flex-col gap-2.5 border-t border-slate-100 pt-3 sm:mt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-5">
                     <div>
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-mono-num text-xl font-bold text-slate-900">
+                      <div className="flex items-baseline gap-1.5 sm:gap-2">
+                        <span className="font-mono-num text-sm sm:text-xl font-bold text-slate-900">
                           {formatBdt(course.price)}
                         </span>
-                        <span className="font-mono-num text-xs text-slate-400 line-through">
+                        <span className="font-mono-num text-[10px] sm:text-xs text-slate-400 line-through">
                           {formatBdt(course.originalPrice)}
                         </span>
                       </div>
-                      <p className="text-[11px] font-medium text-emerald-700">
-                        {discountPercent}% ছাড়ে সীমিত সময়ের ফি
+                      <p className="text-[10px] sm:text-[11px] font-medium text-emerald-700">
+                        {discountPercent}% ছাড়ে ভর্তি
                       </p>
                     </div>
 
@@ -344,7 +348,7 @@ export const CourseShop: React.FC<CourseShopProps> = ({ onSelectCourse }) => {
                       idleAnimation="none"
                       maxTilt={12}
                       onClick={() => onSelectCourse(course)}
-                      className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex w-full sm:w-auto min-h-[40px] items-center justify-center gap-1.5 rounded-lg sm:rounded-xl bg-slate-900 px-3 py-2 sm:px-4 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <span>পারচেজ করুন</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -497,7 +501,7 @@ export const CourseShop: React.FC<CourseShopProps> = ({ onSelectCourse }) => {
 
       {/* Clean Footer */}
       <footer className="border-t border-slate-200 bg-slate-900 text-slate-300">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 pb-24 sm:flex-row sm:items-center sm:px-6 md:pb-10 lg:px-8">
           <div>
             <p className="font-display text-lg font-bold text-white">উৎকর্ষ একাডেমি</p>
             <p className="mt-1 text-xs text-slate-400">

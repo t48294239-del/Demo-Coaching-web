@@ -19,7 +19,7 @@ export const ReceiptView: React.FC<ReceiptViewProps> = ({ receipt, onReturnToSho
   const gateway = GATEWAY_ACCOUNTS[receipt.method];
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-3xl px-4 py-8 pb-24 sm:px-6 md:py-10 md:pb-14 lg:px-8">
       {/* Success Confirmation Banner */}
       <div className="mb-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center shadow-xs">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white">

@@ -2,7 +2,13 @@ export type PaymentMethod = 'bkash' | 'nagad';
 
 export type CourseCategory = 'all' | 'hsc-admission' | 'bcs-job' | 'tech-skill';
 
-export type AppView = 'shop' | 'checkout' | 'pay-qr' | 'receipt';
+export type AppView = 'shop' | 'checkout' | 'pay-qr' | 'receipt' | 'live-demo' | 'profile' | 'admin';
+
+export interface GatewaySettings {
+  bkashNumber: string;
+  nagadNumber: string;
+  updatedAt: string;
+}
 
 export interface Course {
   id: string;
@@ -50,9 +56,13 @@ export interface PaymentInvoice {
   studentName: string;
   studentPhone: string;
   studentEmail: string;
+  senderNumber?: string;
   receiverNumber: string;
   createdAt: string;
-  status: 'pending' | 'paid';
+  submittedAt?: string;
+  status: 'pending' | 'verifying' | 'paid' | 'rejected';
+  rejectionReason?: string;
+  receipt?: PaymentReceipt;
 }
 
 export interface PaymentReceipt {
@@ -69,4 +79,15 @@ export interface PaymentReceipt {
   studentEmail: string;
   paidAt: string;
   paymentMode: 'auto-qr' | 'manual-trx';
+}
+
+export interface LiveDemoLesson {
+  id: string;
+  courseId: string;
+  title: string;
+  instructor: string;
+  duration: string;
+  topic: string;
+  chapterSummary: string;
+  keyPoints: string[];
 }
